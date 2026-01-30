@@ -4,16 +4,18 @@ import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { useCardFormViewModel } from "../viewmodels";
 
 type Props = {
-  onCancel: () => void;
-  onConfirm: () => void;
+  onClose: () => void;
 };
 
-const FormCreditCardModal: React.FC<Props> = ({ onCancel, onConfirm }) => {
+const FormCreditCardModal: React.FC<Props> = ({ onClose }) => {
   const vm = useCardFormViewModel();
 
   const handleConfirm = async () => {
-    await vm.submit();
-    onConfirm();
+    const result = await vm.submit();
+
+    if (result.type === "ok") {
+      onClose();
+    }
   };
 
   return (
@@ -59,7 +61,7 @@ const FormCreditCardModal: React.FC<Props> = ({ onCancel, onConfirm }) => {
 
       <View className="flex-row justify-end w-full gap-4">
         <TouchableOpacity
-          onPress={onCancel}
+          onPress={onClose}
           className="p-2 rounded-md items-center border border-primary"
         >
           <Text className="color-primary">Cancelar</Text>

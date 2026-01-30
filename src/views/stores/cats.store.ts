@@ -68,7 +68,7 @@ export const useCatsDataStore = create<TCatsState & TCatsActions>(
 
     addFavorite: async (repo, fav) => {
       const favoriteIdx = [...get().favoriteIdx, fav.id];
-      const favorites = [...get().favorites, fav];
+      const favorites = [...get().favorites, fav.toggleFav()];
 
       await get().saveFavorites(repo, favorites);
 

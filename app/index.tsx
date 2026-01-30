@@ -50,10 +50,7 @@ export default function Index() {
       />
       <CustomModal isVisible={vm.modalVisible} toggleVisible={handlCloseModal}>
         {showForm ? (
-          <FormCreditCardModal
-            onCancel={handlCloseModal}
-            onConfirm={() => setShowForm(true)}
-          />
+          <FormCreditCardModal onClose={handlCloseModal} />
         ) : (
           <ConfirmModal
             onCancel={handlCloseModal}

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { Result } from '@/src/core/entities';
 import { PaymentRepository } from '@/src/data/repositories';
 import { TCreditCard } from '@/src/data/types/params';
 
@@ -7,7 +8,10 @@ type PaymentState = {
   isFetching: boolean;
   paymentToken: string | null;
   error: string | null;
-  tokenize: (repo: PaymentRepository, card: TCreditCard) => Promise<void>;
+  tokenize: (
+    repo: PaymentRepository,
+    card: TCreditCard,
+  ) => Promise<Result<string>>;
   loadToken: (repo: PaymentRepository) => Promise<void>;
 };
 
@@ -25,6 +29,8 @@ export const usePaymentStore = create<PaymentState>((set) => ({
     } else {
       set({ error: result.error.message, isFetching: false });
     }
+
+    return result;
   },
 
   loadToken: async (repo) => {

@@ -20,7 +20,7 @@ export const useCardFormViewModel = () => {
   };
 
   const submit = async () => {
-    await tokenize(paymentsRepository, {
+    return await tokenize(paymentsRepository, {
       number: number.replace(/\s/g, ''),
       expiry,
       cvv,

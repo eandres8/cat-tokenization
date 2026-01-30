@@ -12,11 +12,9 @@ export class PaymentRepository {
   async addPaymentMethod(card: TCreditCard): Promise<Result<string>> {
     const result = await to(this.paymentService.tokenizeCard(card));
 
-    if (result.type === 'error') {
-      throw result.error;
+    if (result.type === 'ok') {
+      await this.storageService.save('@payment_token', result.data);
     }
-
-    await this.storageService.save('@payment_token', result.data);
 
     return result;
   }
