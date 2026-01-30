@@ -48,3 +48,22 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+## App Structure
+
+```
+├── src/
+│  ├── core/                 # Tipos globales y constantes
+│  │   └── entities/         # Interfaces de dominio (Item.ts)
+│  ├── data/                 # Capa de datos (Implementaciones)
+│  │   ├── services/         # Llamadas a API, LocalStorage, etc.
+│  │   └── repositories/     # Lógica de decisión de datos (Single Source of Truth)
+│  ├── context/              # Inyección de Dependencias (Context)
+│  ├── views/                # Todo lo relacionado con UI
+│  │   ├── components/       # Componentes reutilizables
+│  │   └── viewmodels/       # Lógica de las pantallas (Hooks)
+├── app/                     # Inyección de Dependencias (Context)
+│   ├── index.tsx
+│   ├── _layout.tsx
+└──
+```
