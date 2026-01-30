@@ -1,10 +1,13 @@
 import { createContext, useContext } from "react";
 
 import { CatApiRepository } from "../data/repositories";
+import { PaymentRepository } from "../data/repositories/payments.repository";
+import { PaymentsService, StorageService } from "../data/services";
 import { CatApiService } from "../data/services/cat-api.service";
 
 interface IDIDependencies {
   catsRepository: CatApiRepository;
+  paymentsRepository: PaymentRepository;
 }
 
 const DIContext = createContext<IDIDependencies>({} as IDIDependencies);
@@ -13,10 +16,20 @@ export const DIProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const apiService = CatApiService();
-  //   const storageService = new StorageService();
-  const catsRepository = new CatApiRepository(apiService);
+  const storageService = StorageService();
+  const paymentService = PaymentsService();
 
-  return <DIContext value={{ catsRepository }}>{children}</DIContext>;
+  const catsRepository = new CatApiRepository(apiService, storageService);
+  const paymentsRepository = new PaymentRepository(
+    paymentService,
+    storageService,
+  );
+
+  return (
+    <DIContext value={{ catsRepository, paymentsRepository }}>
+      {children}
+    </DIContext>
+  );
 };
 
 /**

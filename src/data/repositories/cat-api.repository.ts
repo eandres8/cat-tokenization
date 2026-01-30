@@ -1,10 +1,13 @@
 import { Cat, Result } from '@/src/core/entities';
-import { ICatApiDataSource } from '@/src/core/interfaces';
+import { ICatApiDataSource, IStorageDataSource } from '@/src/core/interfaces';
 import { to } from '../helpers';
 import { TCat } from '../types/responses/cat.type';
 
 export class CatApiRepository {
-  constructor(private readonly catApiService: ICatApiDataSource) {}
+  constructor(
+    private readonly catApiService: ICatApiDataSource,
+    private readonly storageService: IStorageDataSource,
+  ) {}
 
   async getCatList(): Promise<Result<Cat[]>> {
     const result = await to<TCat[]>(this.catApiService.getCatList());
@@ -17,10 +20,21 @@ export class CatApiRepository {
   }
 
   async getFavorites() {
-    return [];
+    const result = await to(this.storageService.get<Cat[]>('@favorites'));
+
+    if (result.type === 'error') {
+      return result;
+    }
+
+    return Result.ok(result.data?.map(Cat.fromJson) || []);
   }
 
   async saveFavorites(cats: Cat[]) {
-    return cats;
+    return to(
+      this.storageService.save(
+        '@favorites',
+        cats.map((c) => c.toJson()),
+      ),
+    );
   }
 }

@@ -32,4 +32,14 @@ export class Cat {
       isFav: !this.isFav,
     });
   }
+
+  toJson() {
+    return {
+      id: this.id,
+      url: this.url,
+      width: this.width,
+      height: this.height,
+      isFav: this.isFav,
+    };
+  }
 }
