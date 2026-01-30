@@ -1,6 +1,6 @@
-# Welcome to your Expo app 👋
+# Cat api
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is an app for request and save cats favorites
 
 ## Get started
 
@@ -16,6 +16,12 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    npx expo start
    ```
 
+3. Set envs variables for run app. Copy `.env.template` file and add the current variables
+
+   ```bash
+   cp .env.template .env
+   ```
+
 In the output, you'll find options to open the app in a
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)
@@ -25,7 +31,28 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
+## App Structure
+
+```
+├── src/
+│  ├── core/                 # Tipos globales y constantes
+│  │   └── entities/         # Interfaces de dominio (Item.ts)
+│  ├── data/                 # Capa de datos (Implementaciones)
+│  │   ├── services/         # Llamadas a API, LocalStorage, etc.
+│  │   └── repositories/     # Lógica de decisión de datos (Single Source of Truth)
+│  ├── context/              # Inyección de Dependencias (Context)
+│  ├── views/                # Todo lo relacionado con UI
+│  │   ├── components/       # Componentes reutilizables
+│  │   └── viewmodels/       # Lógica de las pantallas (Hooks)
+├── app/                     # Inyección de Dependencias (Context)
+│   ├── index.tsx
+│   ├── _layout.tsx
+└──
+```
+
+## Expo documentation
+
+### Get a fresh project
 
 When you're ready, run:
 
@@ -48,22 +75,3 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-
-## App Structure
-
-```
-├── src/
-│  ├── core/                 # Tipos globales y constantes
-│  │   └── entities/         # Interfaces de dominio (Item.ts)
-│  ├── data/                 # Capa de datos (Implementaciones)
-│  │   ├── services/         # Llamadas a API, LocalStorage, etc.
-│  │   └── repositories/     # Lógica de decisión de datos (Single Source of Truth)
-│  ├── context/              # Inyección de Dependencias (Context)
-│  ├── views/                # Todo lo relacionado con UI
-│  │   ├── components/       # Componentes reutilizables
-│  │   └── viewmodels/       # Lógica de las pantallas (Hooks)
-├── app/                     # Inyección de Dependencias (Context)
-│   ├── index.tsx
-│   ├── _layout.tsx
-└──
-```

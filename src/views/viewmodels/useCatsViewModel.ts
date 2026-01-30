@@ -1,39 +1,49 @@
 import { useEffect, useState } from 'react';
 
-import { Cat, Ok } from '@/src/core/entities';
-import { CatApiRepository } from '@/src/data/repositories';
+import { useDI } from '@/src/context/diContext';
+import { Cat } from '@/src/core/entities';
+import { useCatsDataStore } from '../stores';
 
-export const useItemsViewModel = (repository: CatApiRepository) => {
-  const [items, setItems] = useState<Cat[]>([]);
-  const [favorites, setFavorites] = useState<Cat[]>([]);
-  const [loading, setLoading] = useState(true);
+const LIMIT_FREE_FAV: number = 3;
 
-  const loadData = async () => {
-    try {
-      const [all, favs] = await Promise.all([
-        repository.getCatList(),
-        repository.getFavorites(),
-      ]);
-      setItems((all as Ok<Cat[]>).data);
-      setFavorites(favs);
-    } finally {
-      setLoading(false);
+export const useCatsViewModel = () => {
+  const { catsRepository } = useDI();
+  const [modalVisible, setModalVisible] = useState(false);
+  const {
+    cats,
+    removeFavorite,
+    isFetching,
+    loadCatList,
+    addFavorite,
+    favoriteIdx,
+  } = useCatsDataStore();
+
+  const handleAddToFav = (cat: Cat) => {
+    if (favoriteIdx.includes(cat.id)) {
+      removeFavorite(cat);
+      return;
     }
+
+    if (favoriteIdx.length < LIMIT_FREE_FAV) {
+      addFavorite(cat);
+      return;
+    }
+
+    setModalVisible(true);
   };
 
-  const toggleFavorite = async (item: Cat) => {
-    const isFav = favorites.some((f) => f.id === item.id);
-    const newFavs = isFav
-      ? favorites.filter((f) => f.id !== item.id)
-      : [...favorites, item];
-
-    setFavorites(newFavs);
-    await repository.saveFavorites(newFavs);
-  };
+  const handleRequestCatList = async () => loadCatList(catsRepository);
 
   useEffect(() => {
-    loadData();
+    handleRequestCatList();
   }, []);
 
-  return { items, favorites, loading, toggleFavorite };
+  return {
+    cats,
+    isFetching,
+    handleAddToFav,
+    handleRequestCatList,
+    modalVisible,
+    setModalVisible,
+  };
 };

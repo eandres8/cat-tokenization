@@ -8,7 +8,15 @@ module.exports = {
   ],
   presets: [require("nativewind/preset")],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        primary: {
+          DEFAULT: "#810081",
+          disabled: "#554151",
+          hover: "#380038",
+        },
+      },
+    },
   },
   plugins: [],
 };

@@ -9,8 +9,8 @@ export class Cat {
 
   static fromJson(data: Partial<Cat>) {
     return new Cat(
-      data?.id || "",
-      data?.url || "",
+      data?.id || '',
+      data?.url || '',
       data?.width || 0,
       data?.height || 0,
       !!data?.isFav,
@@ -25,5 +25,11 @@ export class Cat {
       data?.height || this.height,
       data?.isFav ?? this.isFav,
     );
+  }
+
+  toggleFav() {
+    return this.copyWith({
+      isFav: !this.isFav,
+    });
   }
 }

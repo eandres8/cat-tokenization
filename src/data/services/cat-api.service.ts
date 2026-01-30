@@ -1,10 +1,17 @@
+import { httpClient } from '@/src/config';
 import { ICatApiDataSource } from '@/src/core/interfaces';
+import { TCat } from '../types/responses/cat.type';
 
 export function CatApiService(): ICatApiDataSource {
-  const getCatList = () => {
-    return fetch(
-      'https://api.thecatapi.com/v1/images/search?x-api-key=live_THYDhwi61hFxVVBt8VWnE9jrO7rNclh718Y4fLMqul430fyaB38EAjMAAeGObohC&limit=100',
-    ).then((resp) => resp.json());
+  const getCatList = (limit: number = 100) => {
+    return httpClient
+      .get<TCat[]>('/v1/images/search', {
+        params: {
+          'x-api-key': process.env.EXPO_PUBLIC_API_KEY,
+          limit,
+        },
+      })
+      .then((resp) => resp.data);
   };
 
   return {
