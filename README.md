@@ -50,6 +50,18 @@ You can start developing by editing the files inside the **app** directory. This
 └──
 ```
 
+## Demo
+
+Some demo screenshots for app running
+
+### Home Screen
+
+![First Screenshot](assets/gifs/load_and_favorites.gif)
+
+### Favorites Screen
+
+![Second Screenshot](assets/gifs/favorites_and_token.gif)
+
 ## Expo documentation
 
 ### Get a fresh project
